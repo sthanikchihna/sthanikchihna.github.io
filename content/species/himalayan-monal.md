@@ -28,7 +28,11 @@ size:
       cm: 15
     - name: House Crow
       cm: 40
-sounds: []
+sounds:
+  - file: media/monal-call.mp3
+    type: Call
+    credit: Hans Lütgens / Tierstimmenarchiv Berlin (trimmed)
+    licence: CC BY-SA 3.0
 photos:
   - file: media/1280-vijayendra-desai-himaliyan-monal.jpg
     caption: Male
