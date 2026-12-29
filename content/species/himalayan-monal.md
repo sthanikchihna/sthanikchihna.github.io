@@ -11,7 +11,7 @@ intro: >-
   purple and blue as he moves, while the female wears quiet brown. They live
   high in the Himalaya, digging for roots with their strong beaks, even through
   snow.
-hero: media/Himalayan_Monal_at_Sagarmatha_National_Park,_Nepal-1.jpg
+hero: media/Himalayan Monal_bookie.png
 hero_credit: "Photo: Pratap Gurung / Wikimedia Commons, CC BY-SA 4.0"
 quick_facts:
   - label: Weight
