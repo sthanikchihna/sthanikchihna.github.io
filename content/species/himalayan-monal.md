@@ -30,13 +30,13 @@ size:
       cm: 40
 sounds:
   - file: media/monal-call.mp3
-    type: Call
-    credit: Hans Lütgens / Tierstimmenarchiv Berlin (trimmed)
+    type: ""
+    credit: ""
     licence: CC BY-SA 3.0
 photos:
-  - file: media/1280-vijayendra-desai-himaliyan-monal.jpg
+  - file: media/1920-shayan-bose-20191207145248-1-1634016697.jpg
     caption: Male
-    creator: Dr. Vijayendra Desai
+    creator: Shayam Bose
     licence: CC BY-SA 4.0
   - file: media/Himalayan_Monal_Adult_Female_Tungnath_Rudraprayag_Uttarakhand_India_14.06.2013.jpg
     caption: Female, Tungnath, Uttarakhand
@@ -74,6 +74,8 @@ lookalikes_note: >-
   feathers and an all-rusty tail.
 lookalikes:
   - name: Sclater's Monal
+    image: media/900.jpeg
+    credit: Krishnan Sivasubramanian
     points:
       - No long crest, only short curly feathers on the crown
       - Male has a white tail, usually with a chestnut band
