@@ -1,0 +1,12 @@
+{{- /* Merged species data: a translation only overrides fields it actually fills in; everything else comes from English. */ -}}
+{{- $en := . -}}
+{{- range .AllTranslations }}{{ if eq .Language.Lang "en" }}{{ $en = . }}{{ end }}{{ end -}}
+{{- $d := $en.Params -}}
+{{- if ne . $en -}}
+  {{- range $k, $v := .Params -}}
+    {{- /* a blank size block in a translation must not hide the English one */ -}}
+    {{- $use := $v -}}{{- if eq $k "size" }}{{ $use = $v.cm }}{{ end -}}
+    {{- if $use }}{{ $d = merge $d (dict $k $v) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $d -}}

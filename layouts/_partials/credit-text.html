@@ -1,0 +1,3 @@
+{{- $p := slice -}}
+{{- range slice .creator .credit .licence }}{{ with . }}{{ $p = $p | append . }}{{ end }}{{ end -}}
+{{- delimit $p ", " -}}

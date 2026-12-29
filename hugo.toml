@@ -1,0 +1,36 @@
+# ------------------------------------------------------------
+#  Site settings. The only lines you normally change are marked ★
+# ------------------------------------------------------------
+
+# ★ Your permanent address (GitHub Pages address of this repository).
+baseURL = "https://sthanikchihna.github.io/"
+
+# ★ Brand name shown in the header, footer and browser tab
+title = "Sthanik Chihna"
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+# Tagline, shop link and email are in config/_default/params.yaml (editable in Pages CMS)
+
+[languages]
+  [languages.en]
+    languageName = "English"
+    weight = 1
+  [languages.hi]
+    languageName = "हिन्दी"
+    weight = 2
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[imaging]
+  quality = 78
+  resampleFilter = "Lanczos"
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  page = ["HTML"]

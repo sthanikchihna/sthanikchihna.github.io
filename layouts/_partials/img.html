@@ -1,0 +1,6 @@
+{{- /* Responsive image from assets, turned upright for phone photos. Call with (dict "src" "media/x.jpg" "alt" "..." "sizes" "...") */ -}}
+{{- with .src -}}{{- with resources.Get . -}}
+  {{- $i := . | images.Filter images.AutoOrient -}}
+  {{- $s := $i.Resize "480x webp" -}}{{- $m := $i.Resize "900x webp" -}}{{- $l := $i.Resize "1400x webp" -}}
+  <img src="{{ $m.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $m.RelPermalink }} 900w, {{ $l.RelPermalink }} 1400w" sizes="{{ $.sizes | default "(max-width: 760px) 100vw, 50vw" }}" width="{{ $m.Width }}" height="{{ $m.Height }}" alt="{{ $.alt }}" loading="{{ $.loading | default "lazy" }}">
+{{- end -}}{{- end -}}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+{{ with .Params.intro | default .Description }}<meta name="description" content="{{ . | plainify | truncate 160 }}">{{ end }}
+{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+{{- /* Brand logo: upload an image named logo.png, logo.svg, logo.jpg or logo.webp to the media library. */ -}}
+{{ $logo := resources.GetMatch "media/[Ll]ogo.*" }}{{ $icon := "" }}{{ $logoURL := "" }}
+{{ with $logo }}{{ if eq .MediaType.SubType "svg" }}{{ $icon = .RelPermalink }}{{ $logoURL = .RelPermalink }}{{ else }}{{ $icon = (.Fit "128x128 png").RelPermalink }}{{ $logoURL = (.Fit "600x240 webp q92").RelPermalink }}{{ end }}{{ end }}
+{{ with resources.GetMatch "media/logo-icon.*" }}{{ $icon = .RelPermalink }}{{ end }}
+<link rel="icon" href="{{ $icon | default ("favicon.svg" | relURL) }}">
+<link rel="apple-touch-icon" href="{{ $icon | default ("favicon.svg" | relURL) }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ block "head" . }}{{ end }}
+{{ with site.Params.goatcounter }}<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>{{ end }}
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ site.Home.RelPermalink }}"{{ with $logoURL }} style="display:flex;align-items:center;gap:10px"{{ end }}>{{ with $logoURL }}<img src="{{ . }}" alt="" style="height:60px;width:auto;max-width:150px;object-fit:contain;flex:none">{{ end }}<span style="overflow:hidden;text-overflow:ellipsis">{{ site.Title }}</span></a>
+  <nav class="nav" aria-label="Main">
+    {{ with site.GetPage "/species" }}<a href="{{ .RelPermalink }}">{{ i18n "all_species" }}</a>{{ end }}
+    {{ with site.GetPage "/about" }}<a class="hide-s" href="{{ .RelPermalink }}">{{ i18n "about_us" }}</a>{{ end }}
+    {{ with site.GetPage "/shop" }}<a class="hide-s" href="{{ .RelPermalink }}">{{ i18n "shop" }}</a>{{ end }}
+  </nav>
+  {{ if gt (len site.Languages) 1 }}
+  <div class="lang" role="group" aria-label="Language">
+    {{ $p := . }}
+    {{ range site.Languages }}
+      {{ $l := .Lang }}{{ $href := "" }}
+      {{ range $p.AllTranslations }}{{ if eq .Language.Lang $l }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+      {{ if not $href }}{{ range site.Sites }}{{ if eq .Language.Lang $l }}{{ $href = .Home.RelPermalink }}{{ end }}{{ end }}{{ end }}
+      <a href="{{ $href }}" data-lang="{{ $l }}" {{ if eq $l site.Language.Lang }}aria-current="true"{{ end }}>{{ .LanguageName }}</a>
+    {{ end }}
+  </div>
+  {{ end }}
+</header>
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+<footer class="band foot">
+  <div class="wrap">
+    {{ block "credits" . }}{{ end }}
+    <p>{{ site.Title }} · {{ site.Params.tagline }}</p>
+    <div class="links">
+      {{ with site.GetPage "/species" }}<a href="{{ .RelPermalink }}">{{ i18n "all_species" }}</a>{{ end }}
+      {{ with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ i18n "about_us" }}</a>{{ end }}
+      {{ with site.GetPage "/shop" }}<a href="{{ .RelPermalink }}">{{ i18n "shop" }}</a>{{ end }}
+    </div>
+  </div>
+</footer>
+<script>
+/* remember the reader's language choice so QR redirects use it next time */
+document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('bm_lang',JSON.stringify(a.dataset.lang))}catch(e){}}));
+</script>
+{{ block "scripts" . }}{{ end }}
+</body>
+</html>
