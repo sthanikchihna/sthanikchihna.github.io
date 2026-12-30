@@ -185,9 +185,10 @@
     {{ with $d.lookalikes_note }}<p class="lead">{{ . }}</p>{{ end }}
     <div class="cmp">
       <div class="card me">
-        {{ partial "img.html" (dict "src" $d.hero "alt" $.Title "sizes" "(max-width: 760px) 78vw, 340px") }}
+        {{ partial "img.html" (dict "src" ($d.compare_image | default $d.hero) "alt" $.Title "sizes" "(max-width: 760px) 78vw, 340px") }}
         <h3>{{ $.Title }}</h3>
         {{ with $d.id_points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        {{ if $d.compare_image }}{{ with $d.compare_credit }}<span class="cred">{{ . }}</span>{{ end }}{{ end }}
       </div>
       {{ range . }}
       <div class="card">
