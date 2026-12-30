@@ -139,6 +139,8 @@ content:
         type: string
         list: true
       - { name: lookalikes_note, label: Look-alikes intro, type: string }
+      - { name: compare_image, label: "Photo of this species for the comparison (optional)", type: image, description: "Shown on the first card, beside the look-alikes. Leave empty to use the main photo." }
+      - { name: compare_credit, label: Comparison photo credit, type: string }
       - name: lookalikes
         label: Look-alike species
         type: object
