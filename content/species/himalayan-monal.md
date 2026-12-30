@@ -72,6 +72,8 @@ id_points:
 lookalikes_note: >-
   Check the crest and the tail. Only the male Himalayan Monal has long crest
   feathers and an all-rusty tail.
+compare_image: media/1920-shayan-bose-20191207145248-1-1634016697.jpg
+compare_credit: own test
 lookalikes:
   - name: Sclater's Monal
     image: media/900.jpeg
