@@ -11,7 +11,7 @@ intro: >-
   purple and blue as he moves, while the female wears quiet brown. They live
   high in the Himalaya, digging for roots with their strong beaks, even through
   snow.
-hero: media/Himalyan Monal Photo.png
+hero: media/B001.png
 hero_credit: >-
   Illustration by © Bhawani Sabat I STHANIK CHIHNA. All rights reserved. Do not
   repost, or reuse without permission.
