@@ -17,14 +17,13 @@ hero_credit: >-
   repost, or reuse without permission.
 quick_facts:
   - label: Weight
-    value: About 2 kg
+    value: About 1.8 to 2.3 kg
   - label: Habitat
     value: Mountain forest and alpine meadows
   - label: Diet
     value: Roots, tubers, shoots and insects
 size:
   label: Lenth
-  cm: 70
   compare:
     - name: House Sparrow
       cm: 15
