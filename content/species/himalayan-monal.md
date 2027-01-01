@@ -11,8 +11,10 @@ intro: >-
   purple and blue as he moves, while the female wears quiet brown. They live
   high in the Himalaya, digging for roots with their strong beaks, even through
   snow.
-hero: media/Himalayan Monal(1).png
-hero_credit: "Photo: Pratap Gurung / Wikimedia Commons, CC BY-SA 4.0"
+hero: media/Himalyan Monal Photo.png
+hero_credit: >-
+  Illustration by © Bhawani Sabat I STHANIK CHIHNA. All rights reserved. Do not
+  repost, or reuse without permission.
 quick_facts:
   - label: Weight
     value: About 2 kg
